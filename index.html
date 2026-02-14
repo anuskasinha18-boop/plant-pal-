@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sample Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+  <div class="form-section">
+    <h2>Contact Information</h2>
+    <form action="#" method="post">
+
+        
+        <label for="fullname"><b>Full Name:</b></label><br>
+        <input type="text" id="fullname" name="fullname" placeholder="Full name"><br><br>
+
+        
+        <label for="email"><b>Email Address:</b></label><br>
+        <input type="email" id="email" name="email" placeholder="something@example.com"><br><br>
+
+        
+        <label for="phone"><b>Phone Number:</b></label><br>
+        <input type="tel" id="phone" name="phone" placeholder="123-456-7890"><br><br>
+
+        
+        <label for="password"><b>Password:</b></label><br>
+        <input type="password" id="password" name="password"><br><br>
+
+        
+        <label for="dob"><b>Date of Birth:</b></label><br>
+        <input type="date" id="dob" name="dob"><br><br>
+
+        
+        <label for="age"><b>Age:</b></label><br>
+        <input type="number" id="age" name="age"><br><br>
+
+        
+        <label for="website"><b>Personal Website:</b></label><br>
+        <input type="url" id="website" name="website" placeholder="https://www.example.com"><br><br>
+
+        
+        <h2>Preferences</h2>
+
+        
+        <p>Choose your preferred contact method:</p>
+        <input type="radio" id="emailContact" name="contact" value="Email">
+        <label for="emailContact">Email</label>
+        <input type="radio" id="phoneContact" name="contact" value="Phone">
+        <label for="phoneContact">Phone</label>
+        <input type="radio" id="postContact" name="contact" value="Postal Mail">
+        <label for="postContact">Postal Mail</label><br><br>
+
+        
+        <p>Select your interests (select all that apply):</p>
+        <input type="checkbox" id="tech" name="interests" value="Technology">
+        <label for="tech">Technology</label>
+        <input type="checkbox" id="art" name="interests" value="Art">
+        <label for="art">Art</label>
+        <input type="checkbox" id="sports" name="interests" value="Sports">
+        <label for="sports">Sports</label>
+        <input type="checkbox" id="food" name="interests" value="Food">
+        <label for="food">Food</label><br><br>
+
+        
+        <label for="country"><b>Country:</b></label><br>
+        <select id="country" name="country">
+            <option value="">--Please choose an option--</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+            <option value="australia">Australia</option>
+            <option value="canada">Canada</option>
+        </select><br><br>
+
+        
+        <label for="comments"><b>Additional Comments:</b></label><br>
+        <textarea id="comments" name="comments" rows="5" cols="40" placeholder="Enter your comments here..."></textarea><br><br>
+
+        
+        <h2>Buttons</h2>
+        <input type="submit" value="Submit Form">
+        <input type="reset" value="Clear Form">
+        </div>
+  <div class="image-section">
+    <img src="pexels-pixabay-37859.jpg" alt="">
+  </div>
+</div>
+
+    </form>
+</body>
+</html>

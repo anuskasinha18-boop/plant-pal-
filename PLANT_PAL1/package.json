@@ -1,0 +1,30 @@
+{
+  "name": "plant-pal",
+  "version": "1.0.0",
+  "description": "A smart gardening assistant that uses Weather and Plant APIs to help users manage their plants.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "gardening",
+    "plants",
+    "weather",
+    "api",
+    "webapp"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mongodb": "^6.20.0",
+    "mongoose": "^8.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

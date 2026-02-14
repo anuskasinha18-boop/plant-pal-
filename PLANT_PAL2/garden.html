@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Garden | Plant Pal</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #dfffe0, #b6f1c2);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #174d3b;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #e9fff0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header button {
+      background: #174d3b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    header button:hover {
+      background: #116c4f;
+    }
+
+    main {
+      padding: 40px 80px;
+      min-height: 70vh;
+    }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .plant-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      position: relative;
+      text-align: center;
+    }
+
+    .plant-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .plant-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .plant-card h3 {
+      margin: 10px;
+      font-size: 1.2rem;
+      color: #174d3b;
+    }
+
+    .plant-card p {
+      margin: 6px 10px;
+      font-size: 0.9rem;
+      color: #397b5f;
+    }
+
+    .remove-btn {
+      background: #d9534f;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #b52e2b;
+    }
+
+    .empty-msg {
+      text-align: center;
+      margin-top: 80px;
+      font-size: 1.2rem;
+      color: #2f6148;
+    }
+
+    .plant-info {
+      text-align: left;
+      padding: 0 15px 15px;
+    }
+
+    .plant-info strong {
+      color: #174d3b;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌿 My Garden</h1>
+    <button id="backBtn">← Back to Home</button>
+  </header>
+
+  <main>
+    <div id="plantGrid" class="plant-grid"></div>
+    <p id="emptyMsg" class="empty-msg">🌱 Keep growing with Plant Pal! Add your first plant from the Explore page.</p>
+  </main>
+
+  <script>
+    const backBtn = document.getElementById("backBtn");
+    const plantGrid = document.getElementById("plantGrid");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    backBtn.addEventListener("click", () => {
+      window.location.href = "explore.html";
+    });
+
+    function loadGarden() {
+      const garden = JSON.parse(localStorage.getItem("myGarden")) || [];
+
+      if (garden.length === 0) {
+        emptyMsg.style.display = "block";
+        plantGrid.innerHTML = "";
+        return;
+      }
+
+      emptyMsg.style.display = "none";
+      plantGrid.innerHTML = garden.map((plant, index) => `
+        <div class="plant-card">
+          <img src="${plant.image || 'https://source.unsplash.com/300x200/?plant'}" alt="${plant.name}">
+          <h3>${plant.name}</h3>
+          <p><i>${plant.scientific_name}</i></p>
+
+          <div class="plant-info">
+            <p><strong>☀️ Sunlight:</strong> ${plant.sunlight || "Not available"}</p>
+            <p><strong>💧 Watering:</strong> ${plant.watering || "Not specified"}</p>
+            <p><strong>🪴 Care Level:</strong> ${plant.careLevel || "Unknown"}</p>
+            <p><strong>🌿 Cycle:</strong> ${plant.cycle || "Unknown"}</p>
+          </div>
+
+          <button class="remove-btn" onclick="removePlant(${index})">❌ Remove</button>
+        </div>
+      `).join("");
+    }
+
+  
+    function removePlant(index) {
+      const garden = JSON.parse(localStorage.getItem("myGarden")) || [];
+      garden.splice(index, 1);
+      localStorage.setItem("myGarden", JSON.stringify(garden));
+      loadGarden();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadGarden);
+  </script>
+</body>
+</html>

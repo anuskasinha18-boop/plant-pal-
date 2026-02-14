@@ -1,0 +1,158 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+  margin: 0;
+  padding: 0;
+  color: #2f4f4f;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+  width: 90%;
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #1a5d3b;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.weather-icon {
+  width: 100px;
+  height: 100px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.temp {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #2a7f62;
+}
+
+.desc {
+  text-transform: capitalize;
+  color: #555;
+  font-weight: 500;
+}
+
+.info-section {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.info-section h2 {
+  font-size: 1.3rem;
+  color: #2f4f4f;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.info-section p {
+  background: rgba(240, 255, 240, 0.9);
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 8px 0;
+  line-height: 1.5;
+  border-left: 5px solid #3cb371;
+  box-shadow: 0 2px 8px rgba(60, 179, 113, 0.2);
+  transition: all 0.3s ease;
+}
+
+.info-section p:hover {
+  background: #d4f8e8;
+  transform: scale(1.02);
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #4f4f4f;
+}
+
+.footer span {
+  font-weight: 600;
+  color: #2a7f62;
+}
+
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .container {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .temp {
+    font-size: 1.8rem;
+  }
+
+  .weather-icon {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.back-btn {
+  position: absolute;
+  left: 25px;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #236a4a;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: 0.3s ease;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  background: #eafff3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}

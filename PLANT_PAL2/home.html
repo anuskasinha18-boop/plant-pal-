@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Pal | Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>🌿 Plant Pal</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">My Profile</a>
+      <a href="#">Settings</a>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">Let’s take care of your green friends 🌱</p>
+
+    <div class="card-grid">
+      <div class="card" id="gardenCard">
+        <img src="images/garden.png" alt="Garden" />
+        <h3>View My Garden</h3>
+        <p>See your plants, their growth, and watering schedule.</p>
+        <button>Open</button>
+      </div>
+
+      <div class="card" id="weatherCard">
+        <img src="images/weather.png" alt="Weather" />
+        <h3>Weather Insights</h3>
+        <p>Get smart weather updates for your plants.</p>
+        <button>Check Now</button>
+      </div>
+
+      <div class="card" id="addCard">
+        <img src="images/addplant.png" alt="Add Plant" />
+        <h3>Add New Plant</h3>
+        <p>Register a new plant and track its growth easily.</p>
+        <button>Add Plant</button>
+      </div>
+
+      <div class="card" id="careCard">
+        <img src="images/care.png" alt="Smart Care" />
+        <h3>Smart Care Suggestions</h3>
+        <p>AI-based advice to keep your plants thriving!</p>
+        <button>View Tips</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>🌿 Plant Pal © 2025 | Made with 💚 for nature lovers</p>
+  </footer>
+
+  <script type="module" src="home.js"></script>
+</body>
+</html>
